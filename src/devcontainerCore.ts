@@ -338,7 +338,7 @@ async function createTemporaryDockerfile(
   const post = devcontainer?.postCreateCommand;
   const marker = "# Added by codiumDevcontainer (temp): postCreateCommand";
   const cmds: string[] = !post ? [] : (Array.isArray(post) ? post : [post]);
-  const lines: string[] = cmds.length ? [marker, ...cmds.map((c) => `RUN ${c}`)] : [];
+  const lines: string[] = cmds.length ? [marker, ...cmds.map((c) => `RUN ${c}`), `CMD ["sh", "-c", "tail -f /dev/null"]`] : [];
   const newContent = templateText + (templateText.endsWith("\n") ? "" : "\n") + (lines.length ? lines.join("\n") + "\n" : "");
   const devcontainerDir = path.join(wsFsPath, ".devcontainer");
   fs.mkdirSync(devcontainerDir, { recursive: true });
